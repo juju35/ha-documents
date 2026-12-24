@@ -3,13 +3,16 @@
 from __future__ import annotations
 
 import json
+import traceback
 
 import pytest
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.setup import async_setup_component
 
 from custom_components.documents import http
+from custom_components.documents.api import PaperlessApi, PaperlessError
 from custom_components.documents.diagnostics import async_get_config_entry_diagnostics
 
 from .common import AMOUNT, BILL, CITY, DUE, HOUSE, INBOX, PAID, TAXES, TOKEN, account, day, setup
@@ -69,6 +72,10 @@ async def test_the_address_is_not_logged(hass: HomeAssistant, caplog: pytest.Log
     await hass.config_entries.async_setup(entry.entry_id)
     assert "could not be reached" in entry.reason
     assert "127.0.0.1" not in entry.reason + caplog.text
+    # Recent versions of Home Assistant log the whole trace.
+    with pytest.raises(PaperlessError) as raised:
+        await PaperlessApi(async_get_clientsession(hass), "http://127.0.0.1:9", TOKEN).async_statistics()
+    assert "127.0.0.1" not in "".join(traceback.format_exception(raised.value))
 
 
 async def test_down_then_back(hass: HomeAssistant, paperless) -> None:
