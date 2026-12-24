@@ -130,6 +130,9 @@ jobs:
       - name: Build the frontend
         uses: ./.github/actions/build-frontend
 
+      - name: Install Chromium for the layout tests
+        run: npx playwright install chromium
+
       - name: Run card tests
         run: node --test test/*.test.mjs
 
