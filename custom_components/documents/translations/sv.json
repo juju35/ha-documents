@@ -1,0 +1,110 @@
+{
+  "title": "Dokument",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Anslut till Paperless-ngx",
+        "description": "Adressen där du öppnar Paperless-ngx och en API-token: i Paperless-ngx, ditt namn uppe till höger och sedan Min profil.",
+        "data": {
+          "url": "Adress",
+          "token": "API-token",
+          "verify_ssl": "Verifiera SSL-certifikatet"
+        },
+        "data_description": {
+          "url": "Till exempel {example}",
+          "token": "Integrationen ser och ändrar det som den här användaren får se och ändra.",
+          "verify_ssl": "Stäng av för ett självsignerat certifikat."
+        }
+      },
+      "fields": {
+        "title": "Dina dokument",
+        "description": "Vilka anpassade fält i Paperless-ngx innehåller förfallodatum och belopp? Skapa dem där först om du inte har några.",
+        "data": {
+          "due_field": "Fält för förfallodatum",
+          "amount_field": "Fält för belopp",
+          "paid_field": "Fält för ”betald”",
+          "users": "Visa även för"
+        },
+        "data_description": {
+          "due_field": "Ett fält av typen ”Datum”.",
+          "amount_field": "Ett fält av typen ”Belopp”.",
+          "paid_field": "Ett fält av typen ”Boolesk”, markerat när det är klart.",
+          "users": "Dessa användare kan se, söka i och sortera dokumenten i korten, utöver administratörerna."
+        }
+      },
+      "reconfigure": {
+        "title": "Ändra adress eller token",
+        "description": "Adressen där du öppnar Paperless-ngx och en API-token: i Paperless-ngx, ditt namn uppe till höger och sedan Min profil.",
+        "data": {
+          "url": "Adress",
+          "token": "API-token",
+          "verify_ssl": "Verifiera SSL-certifikatet"
+        },
+        "data_description": {
+          "url": "Till exempel {example}",
+          "token": "Integrationen ser och ändrar det som den här användaren får se och ändra.",
+          "verify_ssl": "Stäng av för ett självsignerat certifikat."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Token nekas",
+        "description": "Paperless-ngx godtar inte längre API-token. Ange en annan.",
+        "data": {
+          "token": "API-token"
+        },
+        "data_description": {
+          "token": "Integrationen ser och ändrar det som den här användaren får se och ändra."
+        }
+      }
+    },
+    "error": {
+      "invalid_url": "Det är inte en webbadress.",
+      "invalid_auth": "Paperless-ngx nekar denna token.",
+      "forbidden": "Användaren av denna token får inte läsa dokumenten.",
+      "too_old": "Paperless-ngx 2.16 eller senare krävs.",
+      "not_paperless": "Det finns ingen Paperless-ngx på den här adressen.",
+      "cannot_connect": "Paperless-ngx kunde inte nås."
+    },
+    "abort": {
+      "already_configured": "Det här kontot är redan konfigurerat.",
+      "reconfigure_successful": "Kontot har ändrats.",
+      "reauth_successful": "Token har ändrats."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Dina dokument",
+        "description": "Vilka anpassade fält i Paperless-ngx innehåller förfallodatum och belopp? Skapa dem där först om du inte har några.",
+        "data": {
+          "due_field": "Fält för förfallodatum",
+          "amount_field": "Fält för belopp",
+          "paid_field": "Fält för ”betald”",
+          "users": "Visa även för"
+        },
+        "data_description": {
+          "due_field": "Ett fält av typen ”Datum”.",
+          "amount_field": "Ett fält av typen ”Belopp”.",
+          "paid_field": "Ett fält av typen ”Boolesk”, markerat när det är klart.",
+          "users": "Dessa användare kan se, söka i och sortera dokumenten i korten, utöver administratörerna."
+        }
+      }
+    },
+    "abort": {
+      "cannot_connect": "Paperless-ngx kunde inte nås."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "to_sort": {
+        "name": "Dokument att sortera"
+      },
+      "total": {
+        "name": "Dokument"
+      },
+      "next_deadline": {
+        "name": "Nästa förfallodatum"
+      }
+    }
+  }
+}

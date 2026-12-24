@@ -1,0 +1,110 @@
+{
+  "title": "Documentos",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Ligar ao Paperless-ngx",
+        "description": "O endereço em que abre o Paperless-ngx e um token de API: no Paperless-ngx, o seu nome em cima à direita e depois O meu perfil.",
+        "data": {
+          "url": "Endereço",
+          "token": "Token de API",
+          "verify_ssl": "Verificar o certificado SSL"
+        },
+        "data_description": {
+          "url": "Por exemplo {example}",
+          "token": "A integração vê e altera o que este utilizador pode ver e alterar.",
+          "verify_ssl": "Desative com um certificado autoassinado."
+        }
+      },
+      "fields": {
+        "title": "Os seus documentos",
+        "description": "Que campos personalizados do Paperless-ngx contêm o prazo e o valor? Crie-os lá primeiro se não tiver nenhum.",
+        "data": {
+          "due_field": "Campo do prazo",
+          "amount_field": "Campo do valor",
+          "paid_field": "Campo «pago»",
+          "users": "Mostrar também a"
+        },
+        "data_description": {
+          "due_field": "Um campo do tipo «Data».",
+          "amount_field": "Um campo do tipo «Monetário».",
+          "paid_field": "Um campo do tipo «Booleano», marcado quando o prazo está resolvido.",
+          "users": "Estes utilizadores verão, pesquisarão e organizarão os documentos nos cartões, além dos administradores."
+        }
+      },
+      "reconfigure": {
+        "title": "Alterar o endereço ou o token",
+        "description": "O endereço em que abre o Paperless-ngx e um token de API: no Paperless-ngx, o seu nome em cima à direita e depois O meu perfil.",
+        "data": {
+          "url": "Endereço",
+          "token": "Token de API",
+          "verify_ssl": "Verificar o certificado SSL"
+        },
+        "data_description": {
+          "url": "Por exemplo {example}",
+          "token": "A integração vê e altera o que este utilizador pode ver e alterar.",
+          "verify_ssl": "Desative com um certificado autoassinado."
+        }
+      },
+      "reauth_confirm": {
+        "title": "O token é recusado",
+        "description": "O Paperless-ngx já não aceita o token de API. Indique outro.",
+        "data": {
+          "token": "Token de API"
+        },
+        "data_description": {
+          "token": "A integração vê e altera o que este utilizador pode ver e alterar."
+        }
+      }
+    },
+    "error": {
+      "invalid_url": "Não é um endereço web.",
+      "invalid_auth": "O Paperless-ngx recusa este token.",
+      "forbidden": "O utilizador deste token não pode ler os documentos.",
+      "too_old": "É necessário o Paperless-ngx 2.16 ou posterior.",
+      "not_paperless": "Não há nenhum Paperless-ngx neste endereço.",
+      "cannot_connect": "Não foi possível contactar o Paperless-ngx."
+    },
+    "abort": {
+      "already_configured": "Esta conta já está configurada.",
+      "reconfigure_successful": "A conta foi alterada.",
+      "reauth_successful": "O token foi alterado."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Os seus documentos",
+        "description": "Que campos personalizados do Paperless-ngx contêm o prazo e o valor? Crie-os lá primeiro se não tiver nenhum.",
+        "data": {
+          "due_field": "Campo do prazo",
+          "amount_field": "Campo do valor",
+          "paid_field": "Campo «pago»",
+          "users": "Mostrar também a"
+        },
+        "data_description": {
+          "due_field": "Um campo do tipo «Data».",
+          "amount_field": "Um campo do tipo «Monetário».",
+          "paid_field": "Um campo do tipo «Booleano», marcado quando o prazo está resolvido.",
+          "users": "Estes utilizadores verão, pesquisarão e organizarão os documentos nos cartões, além dos administradores."
+        }
+      }
+    },
+    "abort": {
+      "cannot_connect": "Não foi possível contactar o Paperless-ngx."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "to_sort": {
+        "name": "Documentos por organizar"
+      },
+      "total": {
+        "name": "Documentos"
+      },
+      "next_deadline": {
+        "name": "Próximo prazo"
+      }
+    }
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "title": "Dokumenty",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Połącz z Paperless-ngx",
+        "description": "Adres, pod którym otwierasz Paperless-ngx, oraz token API: w Paperless-ngx kliknij swoją nazwę w prawym górnym rogu, a potem Mój profil.",
+        "data": {
+          "url": "Adres",
+          "token": "Token API",
+          "verify_ssl": "Sprawdzaj certyfikat SSL"
+        },
+        "data_description": {
+          "url": "Na przykład {example}",
+          "token": "Integracja widzi i zmienia to, co może widzieć i zmieniać ten użytkownik.",
+          "verify_ssl": "Wyłącz dla certyfikatu samopodpisanego."
+        }
+      },
+      "fields": {
+        "title": "Twoje dokumenty",
+        "description": "Które pola własne Paperless-ngx zawierają termin i kwotę? Jeśli ich nie masz, najpierw je tam utwórz.",
+        "data": {
+          "due_field": "Pole terminu",
+          "amount_field": "Pole kwoty",
+          "paid_field": "Pole „zapłacone”",
+          "users": "Pokazuj także"
+        },
+        "data_description": {
+          "due_field": "Pole typu „Data”.",
+          "amount_field": "Pole typu „Waluta”.",
+          "paid_field": "Pole typu „Logiczne”, zaznaczane po załatwieniu sprawy.",
+          "users": "Ci użytkownicy będą widzieć, przeszukiwać i porządkować dokumenty w kartach, oprócz administratorów."
+        }
+      },
+      "reconfigure": {
+        "title": "Zmień adres lub token",
+        "description": "Adres, pod którym otwierasz Paperless-ngx, oraz token API: w Paperless-ngx kliknij swoją nazwę w prawym górnym rogu, a potem Mój profil.",
+        "data": {
+          "url": "Adres",
+          "token": "Token API",
+          "verify_ssl": "Sprawdzaj certyfikat SSL"
+        },
+        "data_description": {
+          "url": "Na przykład {example}",
+          "token": "Integracja widzi i zmienia to, co może widzieć i zmieniać ten użytkownik.",
+          "verify_ssl": "Wyłącz dla certyfikatu samopodpisanego."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Token został odrzucony",
+        "description": "Paperless-ngx nie przyjmuje już tokenu API. Podaj inny.",
+        "data": {
+          "token": "Token API"
+        },
+        "data_description": {
+          "token": "Integracja widzi i zmienia to, co może widzieć i zmieniać ten użytkownik."
+        }
+      }
+    },
+    "error": {
+      "invalid_url": "To nie jest adres internetowy.",
+      "invalid_auth": "Paperless-ngx odrzuca ten token.",
+      "forbidden": "Użytkownik tego tokenu nie może czytać dokumentów.",
+      "too_old": "Wymagany jest Paperless-ngx 2.16 lub nowszy.",
+      "not_paperless": "Pod tym adresem nie ma Paperless-ngx.",
+      "cannot_connect": "Nie można połączyć się z Paperless-ngx."
+    },
+    "abort": {
+      "already_configured": "To konto jest już skonfigurowane.",
+      "reconfigure_successful": "Konto zostało zmienione.",
+      "reauth_successful": "Token został zmieniony."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Twoje dokumenty",
+        "description": "Które pola własne Paperless-ngx zawierają termin i kwotę? Jeśli ich nie masz, najpierw je tam utwórz.",
+        "data": {
+          "due_field": "Pole terminu",
+          "amount_field": "Pole kwoty",
+          "paid_field": "Pole „zapłacone”",
+          "users": "Pokazuj także"
+        },
+        "data_description": {
+          "due_field": "Pole typu „Data”.",
+          "amount_field": "Pole typu „Waluta”.",
+          "paid_field": "Pole typu „Logiczne”, zaznaczane po załatwieniu sprawy.",
+          "users": "Ci użytkownicy będą widzieć, przeszukiwać i porządkować dokumenty w kartach, oprócz administratorów."
+        }
+      }
+    },
+    "abort": {
+      "cannot_connect": "Nie można połączyć się z Paperless-ngx."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "to_sort": {
+        "name": "Dokumenty do uporządkowania"
+      },
+      "total": {
+        "name": "Dokumenty"
+      },
+      "next_deadline": {
+        "name": "Najbliższy termin"
+      }
+    }
+  }
+}

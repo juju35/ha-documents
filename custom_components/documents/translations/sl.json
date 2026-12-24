@@ -1,0 +1,110 @@
+{
+  "title": "Dokumenti",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Povezava s Paperless-ngx",
+        "description": "Naslov, na katerem odprete Paperless-ngx, in žeton API: v Paperless-ngx vaše ime zgoraj desno, nato Moj profil.",
+        "data": {
+          "url": "Naslov",
+          "token": "Žeton API",
+          "verify_ssl": "Preveri potrdilo SSL"
+        },
+        "data_description": {
+          "url": "Na primer {example}",
+          "token": "Integracija vidi in spreminja tisto, kar sme videti in spreminjati ta uporabnik.",
+          "verify_ssl": "Izklopite pri samopodpisanem potrdilu."
+        }
+      },
+      "fields": {
+        "title": "Vaši dokumenti",
+        "description": "Katera polja po meri v Paperless-ngx vsebujejo rok in znesek? Če jih nimate, jih najprej ustvarite tam.",
+        "data": {
+          "due_field": "Polje za rok",
+          "amount_field": "Polje za znesek",
+          "paid_field": "Polje »plačano«",
+          "users": "Pokaži tudi"
+        },
+        "data_description": {
+          "due_field": "Polje vrste »Datum«.",
+          "amount_field": "Polje vrste »Denarni znesek«.",
+          "paid_field": "Polje vrste »Da/ne«, označeno, ko je rok urejen.",
+          "users": "Ti uporabniki bodo poleg skrbnikov videli, iskali in razvrščali dokumente v karticah."
+        }
+      },
+      "reconfigure": {
+        "title": "Spremeni naslov ali žeton",
+        "description": "Naslov, na katerem odprete Paperless-ngx, in žeton API: v Paperless-ngx vaše ime zgoraj desno, nato Moj profil.",
+        "data": {
+          "url": "Naslov",
+          "token": "Žeton API",
+          "verify_ssl": "Preveri potrdilo SSL"
+        },
+        "data_description": {
+          "url": "Na primer {example}",
+          "token": "Integracija vidi in spreminja tisto, kar sme videti in spreminjati ta uporabnik.",
+          "verify_ssl": "Izklopite pri samopodpisanem potrdilu."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Žeton je zavrnjen",
+        "description": "Paperless-ngx ne sprejema več žetona API. Vnesite drugega.",
+        "data": {
+          "token": "Žeton API"
+        },
+        "data_description": {
+          "token": "Integracija vidi in spreminja tisto, kar sme videti in spreminjati ta uporabnik."
+        }
+      }
+    },
+    "error": {
+      "invalid_url": "To ni spletni naslov.",
+      "invalid_auth": "Paperless-ngx zavrača ta žeton.",
+      "forbidden": "Uporabnik tega žetona ne sme brati dokumentov.",
+      "too_old": "Potreben je Paperless-ngx 2.16 ali novejši.",
+      "not_paperless": "Na tem naslovu ni Paperless-ngx.",
+      "cannot_connect": "Paperless-ngx ni dosegljiv."
+    },
+    "abort": {
+      "already_configured": "Ta račun je že nastavljen.",
+      "reconfigure_successful": "Račun je spremenjen.",
+      "reauth_successful": "Žeton je spremenjen."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Vaši dokumenti",
+        "description": "Katera polja po meri v Paperless-ngx vsebujejo rok in znesek? Če jih nimate, jih najprej ustvarite tam.",
+        "data": {
+          "due_field": "Polje za rok",
+          "amount_field": "Polje za znesek",
+          "paid_field": "Polje »plačano«",
+          "users": "Pokaži tudi"
+        },
+        "data_description": {
+          "due_field": "Polje vrste »Datum«.",
+          "amount_field": "Polje vrste »Denarni znesek«.",
+          "paid_field": "Polje vrste »Da/ne«, označeno, ko je rok urejen.",
+          "users": "Ti uporabniki bodo poleg skrbnikov videli, iskali in razvrščali dokumente v karticah."
+        }
+      }
+    },
+    "abort": {
+      "cannot_connect": "Paperless-ngx ni dosegljiv."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "to_sort": {
+        "name": "Dokumenti za razvrščanje"
+      },
+      "total": {
+        "name": "Dokumenti"
+      },
+      "next_deadline": {
+        "name": "Naslednji rok"
+      }
+    }
+  }
+}

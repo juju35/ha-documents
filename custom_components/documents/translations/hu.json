@@ -1,0 +1,110 @@
+{
+  "title": "Dokumentumok",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Csatlakozás a Paperless-ngx-hez",
+        "description": "A cím, amelyen a Paperless-ngx-et megnyitja, és egy API-token: a Paperless-ngx-ben a neve jobbra fent, majd a Profilom.",
+        "data": {
+          "url": "Cím",
+          "token": "API-token",
+          "verify_ssl": "SSL-tanúsítvány ellenőrzése"
+        },
+        "data_description": {
+          "url": "Például {example}",
+          "token": "Az integráció azt látja és módosítja, amit ez a felhasználó láthat és módosíthat.",
+          "verify_ssl": "Önaláírt tanúsítványnál kapcsolja ki."
+        }
+      },
+      "fields": {
+        "title": "Az Ön dokumentumai",
+        "description": "A Paperless-ngx mely egyéni mezői tartalmazzák a határidőt és az összeget? Ha nincsenek, először ott hozza létre őket.",
+        "data": {
+          "due_field": "Határidő mezője",
+          "amount_field": "Összeg mezője",
+          "paid_field": "„Fizetve” mező",
+          "users": "Megjelenítés nekik is"
+        },
+        "data_description": {
+          "due_field": "„Dátum” típusú mező.",
+          "amount_field": "„Pénznem” típusú mező.",
+          "paid_field": "„Logikai” típusú mező, bejelölve, ha a határidő el van intézve.",
+          "users": "Ezek a felhasználók láthatják, kereshetik és rendezhetik a dokumentumokat a kártyákon, a rendszergazdák mellett."
+        }
+      },
+      "reconfigure": {
+        "title": "Cím vagy token módosítása",
+        "description": "A cím, amelyen a Paperless-ngx-et megnyitja, és egy API-token: a Paperless-ngx-ben a neve jobbra fent, majd a Profilom.",
+        "data": {
+          "url": "Cím",
+          "token": "API-token",
+          "verify_ssl": "SSL-tanúsítvány ellenőrzése"
+        },
+        "data_description": {
+          "url": "Például {example}",
+          "token": "Az integráció azt látja és módosítja, amit ez a felhasználó láthat és módosíthat.",
+          "verify_ssl": "Önaláírt tanúsítványnál kapcsolja ki."
+        }
+      },
+      "reauth_confirm": {
+        "title": "A token elutasítva",
+        "description": "A Paperless-ngx már nem fogadja el az API-tokent. Adjon meg egy másikat.",
+        "data": {
+          "token": "API-token"
+        },
+        "data_description": {
+          "token": "Az integráció azt látja és módosítja, amit ez a felhasználó láthat és módosíthat."
+        }
+      }
+    },
+    "error": {
+      "invalid_url": "Ez nem webcím.",
+      "invalid_auth": "A Paperless-ngx elutasítja ezt a tokent.",
+      "forbidden": "A token felhasználója nem olvashatja a dokumentumokat.",
+      "too_old": "Paperless-ngx 2.16 vagy újabb szükséges.",
+      "not_paperless": "Ezen a címen nincs Paperless-ngx.",
+      "cannot_connect": "A Paperless-ngx nem érhető el."
+    },
+    "abort": {
+      "already_configured": "Ez a fiók már be van állítva.",
+      "reconfigure_successful": "A fiók módosult.",
+      "reauth_successful": "A token módosult."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Az Ön dokumentumai",
+        "description": "A Paperless-ngx mely egyéni mezői tartalmazzák a határidőt és az összeget? Ha nincsenek, először ott hozza létre őket.",
+        "data": {
+          "due_field": "Határidő mezője",
+          "amount_field": "Összeg mezője",
+          "paid_field": "„Fizetve” mező",
+          "users": "Megjelenítés nekik is"
+        },
+        "data_description": {
+          "due_field": "„Dátum” típusú mező.",
+          "amount_field": "„Pénznem” típusú mező.",
+          "paid_field": "„Logikai” típusú mező, bejelölve, ha a határidő el van intézve.",
+          "users": "Ezek a felhasználók láthatják, kereshetik és rendezhetik a dokumentumokat a kártyákon, a rendszergazdák mellett."
+        }
+      }
+    },
+    "abort": {
+      "cannot_connect": "A Paperless-ngx nem érhető el."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "to_sort": {
+        "name": "Rendezendő dokumentumok"
+      },
+      "total": {
+        "name": "Dokumentumok"
+      },
+      "next_deadline": {
+        "name": "Következő határidő"
+      }
+    }
+  }
+}

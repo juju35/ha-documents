@@ -1,0 +1,110 @@
+{
+  "title": "Dokumente",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mit Paperless-ngx verbinden",
+        "description": "Die Adresse, unter der Sie Paperless-ngx öffnen, und ein API-Token: in Paperless-ngx oben rechts auf Ihren Namen, dann Mein Profil.",
+        "data": {
+          "url": "Adresse",
+          "token": "API-Token",
+          "verify_ssl": "SSL-Zertifikat prüfen"
+        },
+        "data_description": {
+          "url": "Zum Beispiel {example}",
+          "token": "Die Integration sieht und ändert, was dieser Benutzer sehen und ändern darf.",
+          "verify_ssl": "Für ein selbstsigniertes Zertifikat ausschalten."
+        }
+      },
+      "fields": {
+        "title": "Ihre Dokumente",
+        "description": "Welche benutzerdefinierten Felder von Paperless-ngx enthalten Frist und Betrag? Legen Sie sie dort zuerst an, falls Sie keine haben.",
+        "data": {
+          "due_field": "Feld für die Frist",
+          "amount_field": "Feld für den Betrag",
+          "paid_field": "Feld „bezahlt“",
+          "users": "Auch anzeigen für"
+        },
+        "data_description": {
+          "due_field": "Ein Feld vom Typ „Datum“.",
+          "amount_field": "Ein Feld vom Typ „Währung“.",
+          "paid_field": "Ein Feld vom Typ „Boolean“, angehakt, sobald die Frist erledigt ist.",
+          "users": "Diese Benutzer sehen, durchsuchen und sortieren die Dokumente in den Karten, zusätzlich zu den Administratoren."
+        }
+      },
+      "reconfigure": {
+        "title": "Adresse oder Token ändern",
+        "description": "Die Adresse, unter der Sie Paperless-ngx öffnen, und ein API-Token: in Paperless-ngx oben rechts auf Ihren Namen, dann Mein Profil.",
+        "data": {
+          "url": "Adresse",
+          "token": "API-Token",
+          "verify_ssl": "SSL-Zertifikat prüfen"
+        },
+        "data_description": {
+          "url": "Zum Beispiel {example}",
+          "token": "Die Integration sieht und ändert, was dieser Benutzer sehen und ändern darf.",
+          "verify_ssl": "Für ein selbstsigniertes Zertifikat ausschalten."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Das Token wird abgelehnt",
+        "description": "Paperless-ngx akzeptiert das API-Token nicht mehr. Geben Sie ein anderes an.",
+        "data": {
+          "token": "API-Token"
+        },
+        "data_description": {
+          "token": "Die Integration sieht und ändert, was dieser Benutzer sehen und ändern darf."
+        }
+      }
+    },
+    "error": {
+      "invalid_url": "Das ist keine Webadresse.",
+      "invalid_auth": "Paperless-ngx lehnt dieses Token ab.",
+      "forbidden": "Der Benutzer dieses Tokens darf die Dokumente nicht lesen.",
+      "too_old": "Paperless-ngx 2.16 oder neuer ist erforderlich.",
+      "not_paperless": "Unter dieser Adresse gibt es kein Paperless-ngx.",
+      "cannot_connect": "Paperless-ngx ist nicht erreichbar."
+    },
+    "abort": {
+      "already_configured": "Dieses Konto ist bereits eingerichtet.",
+      "reconfigure_successful": "Das Konto wurde geändert.",
+      "reauth_successful": "Das Token wurde geändert."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Ihre Dokumente",
+        "description": "Welche benutzerdefinierten Felder von Paperless-ngx enthalten Frist und Betrag? Legen Sie sie dort zuerst an, falls Sie keine haben.",
+        "data": {
+          "due_field": "Feld für die Frist",
+          "amount_field": "Feld für den Betrag",
+          "paid_field": "Feld „bezahlt“",
+          "users": "Auch anzeigen für"
+        },
+        "data_description": {
+          "due_field": "Ein Feld vom Typ „Datum“.",
+          "amount_field": "Ein Feld vom Typ „Währung“.",
+          "paid_field": "Ein Feld vom Typ „Boolean“, angehakt, sobald die Frist erledigt ist.",
+          "users": "Diese Benutzer sehen, durchsuchen und sortieren die Dokumente in den Karten, zusätzlich zu den Administratoren."
+        }
+      }
+    },
+    "abort": {
+      "cannot_connect": "Paperless-ngx ist nicht erreichbar."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "to_sort": {
+        "name": "Zu sortierende Dokumente"
+      },
+      "total": {
+        "name": "Dokumente"
+      },
+      "next_deadline": {
+        "name": "Nächste Frist"
+      }
+    }
+  }
+}

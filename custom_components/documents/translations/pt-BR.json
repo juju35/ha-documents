@@ -1,0 +1,110 @@
+{
+  "title": "Documentos",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Conectar ao Paperless-ngx",
+        "description": "O endereço em que você abre o Paperless-ngx e um token de API: no Paperless-ngx, seu nome no canto superior direito e depois Meu perfil.",
+        "data": {
+          "url": "Endereço",
+          "token": "Token de API",
+          "verify_ssl": "Verificar o certificado SSL"
+        },
+        "data_description": {
+          "url": "Por exemplo {example}",
+          "token": "A integração vê e altera o que este usuário pode ver e alterar.",
+          "verify_ssl": "Desative com um certificado autoassinado."
+        }
+      },
+      "fields": {
+        "title": "Seus documentos",
+        "description": "Quais campos personalizados do Paperless-ngx contêm o vencimento e o valor? Crie-os lá primeiro se não tiver nenhum.",
+        "data": {
+          "due_field": "Campo do vencimento",
+          "amount_field": "Campo do valor",
+          "paid_field": "Campo “pago”",
+          "users": "Mostrar também a"
+        },
+        "data_description": {
+          "due_field": "Um campo do tipo “Data”.",
+          "amount_field": "Um campo do tipo “Monetário”.",
+          "paid_field": "Um campo do tipo “Booleano”, marcado quando o vencimento está resolvido.",
+          "users": "Estes usuários verão, pesquisarão e organizarão os documentos nos cartões, além dos administradores."
+        }
+      },
+      "reconfigure": {
+        "title": "Alterar o endereço ou o token",
+        "description": "O endereço em que você abre o Paperless-ngx e um token de API: no Paperless-ngx, seu nome no canto superior direito e depois Meu perfil.",
+        "data": {
+          "url": "Endereço",
+          "token": "Token de API",
+          "verify_ssl": "Verificar o certificado SSL"
+        },
+        "data_description": {
+          "url": "Por exemplo {example}",
+          "token": "A integração vê e altera o que este usuário pode ver e alterar.",
+          "verify_ssl": "Desative com um certificado autoassinado."
+        }
+      },
+      "reauth_confirm": {
+        "title": "O token foi recusado",
+        "description": "O Paperless-ngx não aceita mais o token de API. Informe outro.",
+        "data": {
+          "token": "Token de API"
+        },
+        "data_description": {
+          "token": "A integração vê e altera o que este usuário pode ver e alterar."
+        }
+      }
+    },
+    "error": {
+      "invalid_url": "Não é um endereço web.",
+      "invalid_auth": "O Paperless-ngx recusa este token.",
+      "forbidden": "O usuário deste token não pode ler os documentos.",
+      "too_old": "É necessário o Paperless-ngx 2.16 ou posterior.",
+      "not_paperless": "Não há nenhum Paperless-ngx neste endereço.",
+      "cannot_connect": "Não foi possível acessar o Paperless-ngx."
+    },
+    "abort": {
+      "already_configured": "Esta conta já está configurada.",
+      "reconfigure_successful": "A conta foi alterada.",
+      "reauth_successful": "O token foi alterado."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Seus documentos",
+        "description": "Quais campos personalizados do Paperless-ngx contêm o vencimento e o valor? Crie-os lá primeiro se não tiver nenhum.",
+        "data": {
+          "due_field": "Campo do vencimento",
+          "amount_field": "Campo do valor",
+          "paid_field": "Campo “pago”",
+          "users": "Mostrar também a"
+        },
+        "data_description": {
+          "due_field": "Um campo do tipo “Data”.",
+          "amount_field": "Um campo do tipo “Monetário”.",
+          "paid_field": "Um campo do tipo “Booleano”, marcado quando o vencimento está resolvido.",
+          "users": "Estes usuários verão, pesquisarão e organizarão os documentos nos cartões, além dos administradores."
+        }
+      }
+    },
+    "abort": {
+      "cannot_connect": "Não foi possível acessar o Paperless-ngx."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "to_sort": {
+        "name": "Documentos a organizar"
+      },
+      "total": {
+        "name": "Documentos"
+      },
+      "next_deadline": {
+        "name": "Próximo vencimento"
+      }
+    }
+  }
+}

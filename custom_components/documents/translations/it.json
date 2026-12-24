@@ -1,0 +1,110 @@
+{
+  "title": "Documenti",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connettersi a Paperless-ngx",
+        "description": "L'indirizzo a cui apri Paperless-ngx e un token API: in Paperless-ngx, il tuo nome in alto a destra, poi Il mio profilo.",
+        "data": {
+          "url": "Indirizzo",
+          "token": "Token API",
+          "verify_ssl": "Verifica il certificato SSL"
+        },
+        "data_description": {
+          "url": "Ad esempio {example}",
+          "token": "L'integrazione vede e modifica ciò che questo utente può vedere e modificare.",
+          "verify_ssl": "Da disattivare con un certificato autofirmato."
+        }
+      },
+      "fields": {
+        "title": "I tuoi documenti",
+        "description": "Quali campi personalizzati di Paperless-ngx contengono la scadenza e l'importo? Creali prima lì se non ne hai.",
+        "data": {
+          "due_field": "Campo della scadenza",
+          "amount_field": "Campo dell'importo",
+          "paid_field": "Campo «pagato»",
+          "users": "Mostra anche a"
+        },
+        "data_description": {
+          "due_field": "Un campo di tipo «Data».",
+          "amount_field": "Un campo di tipo «Monetario».",
+          "paid_field": "Un campo di tipo «Booleano», spuntato quando la scadenza è risolta.",
+          "users": "Questi utenti vedranno, cercheranno e ordineranno i documenti nelle schede, oltre agli amministratori."
+        }
+      },
+      "reconfigure": {
+        "title": "Cambia l'indirizzo o il token",
+        "description": "L'indirizzo a cui apri Paperless-ngx e un token API: in Paperless-ngx, il tuo nome in alto a destra, poi Il mio profilo.",
+        "data": {
+          "url": "Indirizzo",
+          "token": "Token API",
+          "verify_ssl": "Verifica il certificato SSL"
+        },
+        "data_description": {
+          "url": "Ad esempio {example}",
+          "token": "L'integrazione vede e modifica ciò che questo utente può vedere e modificare.",
+          "verify_ssl": "Da disattivare con un certificato autofirmato."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Il token è rifiutato",
+        "description": "Paperless-ngx non accetta più il token API. Forniscine un altro.",
+        "data": {
+          "token": "Token API"
+        },
+        "data_description": {
+          "token": "L'integrazione vede e modifica ciò che questo utente può vedere e modificare."
+        }
+      }
+    },
+    "error": {
+      "invalid_url": "Non è un indirizzo web.",
+      "invalid_auth": "Paperless-ngx rifiuta questo token.",
+      "forbidden": "L'utente di questo token non può leggere i documenti.",
+      "too_old": "È necessario Paperless-ngx 2.16 o successivo.",
+      "not_paperless": "Non c'è alcun Paperless-ngx a questo indirizzo.",
+      "cannot_connect": "Paperless-ngx non è raggiungibile."
+    },
+    "abort": {
+      "already_configured": "Questo account è già configurato.",
+      "reconfigure_successful": "L'account è stato modificato.",
+      "reauth_successful": "Il token è stato cambiato."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "I tuoi documenti",
+        "description": "Quali campi personalizzati di Paperless-ngx contengono la scadenza e l'importo? Creali prima lì se non ne hai.",
+        "data": {
+          "due_field": "Campo della scadenza",
+          "amount_field": "Campo dell'importo",
+          "paid_field": "Campo «pagato»",
+          "users": "Mostra anche a"
+        },
+        "data_description": {
+          "due_field": "Un campo di tipo «Data».",
+          "amount_field": "Un campo di tipo «Monetario».",
+          "paid_field": "Un campo di tipo «Booleano», spuntato quando la scadenza è risolta.",
+          "users": "Questi utenti vedranno, cercheranno e ordineranno i documenti nelle schede, oltre agli amministratori."
+        }
+      }
+    },
+    "abort": {
+      "cannot_connect": "Paperless-ngx non è raggiungibile."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "to_sort": {
+        "name": "Documenti da ordinare"
+      },
+      "total": {
+        "name": "Documenti"
+      },
+      "next_deadline": {
+        "name": "Prossima scadenza"
+      }
+    }
+  }
+}

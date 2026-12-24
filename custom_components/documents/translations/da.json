@@ -1,0 +1,110 @@
+{
+  "title": "Dokumenter",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Forbind til Paperless-ngx",
+        "description": "Adressen, hvor du åbner Paperless-ngx, og et API-token: i Paperless-ngx dit navn øverst til højre, derefter Min profil.",
+        "data": {
+          "url": "Adresse",
+          "token": "API-token",
+          "verify_ssl": "Kontrollér SSL-certifikatet"
+        },
+        "data_description": {
+          "url": "For eksempel {example}",
+          "token": "Integrationen ser og ændrer det, som denne bruger må se og ændre.",
+          "verify_ssl": "Slå fra ved et selvsigneret certifikat."
+        }
+      },
+      "fields": {
+        "title": "Dine dokumenter",
+        "description": "Hvilke brugerdefinerede felter i Paperless-ngx indeholder frist og beløb? Opret dem der først, hvis du ikke har nogen.",
+        "data": {
+          "due_field": "Felt til frist",
+          "amount_field": "Felt til beløb",
+          "paid_field": "Felt til »betalt«",
+          "users": "Vis også for"
+        },
+        "data_description": {
+          "due_field": "Et felt af typen »Dato«.",
+          "amount_field": "Et felt af typen »Beløb«.",
+          "paid_field": "Et felt af typen »Boolesk«, afkrydset når fristen er klaret.",
+          "users": "Disse brugere kan se, søge i og sortere dokumenterne i kortene ud over administratorerne."
+        }
+      },
+      "reconfigure": {
+        "title": "Skift adresse eller token",
+        "description": "Adressen, hvor du åbner Paperless-ngx, og et API-token: i Paperless-ngx dit navn øverst til højre, derefter Min profil.",
+        "data": {
+          "url": "Adresse",
+          "token": "API-token",
+          "verify_ssl": "Kontrollér SSL-certifikatet"
+        },
+        "data_description": {
+          "url": "For eksempel {example}",
+          "token": "Integrationen ser og ændrer det, som denne bruger må se og ændre.",
+          "verify_ssl": "Slå fra ved et selvsigneret certifikat."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Tokenet afvises",
+        "description": "Paperless-ngx accepterer ikke længere API-tokenet. Angiv et andet.",
+        "data": {
+          "token": "API-token"
+        },
+        "data_description": {
+          "token": "Integrationen ser og ændrer det, som denne bruger må se og ændre."
+        }
+      }
+    },
+    "error": {
+      "invalid_url": "Det er ikke en webadresse.",
+      "invalid_auth": "Paperless-ngx afviser dette token.",
+      "forbidden": "Dette tokens bruger må ikke læse dokumenterne.",
+      "too_old": "Paperless-ngx 2.16 eller nyere er påkrævet.",
+      "not_paperless": "Der er ingen Paperless-ngx på denne adresse.",
+      "cannot_connect": "Paperless-ngx kunne ikke nås."
+    },
+    "abort": {
+      "already_configured": "Denne konto er allerede sat op.",
+      "reconfigure_successful": "Kontoen er ændret.",
+      "reauth_successful": "Tokenet er ændret."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Dine dokumenter",
+        "description": "Hvilke brugerdefinerede felter i Paperless-ngx indeholder frist og beløb? Opret dem der først, hvis du ikke har nogen.",
+        "data": {
+          "due_field": "Felt til frist",
+          "amount_field": "Felt til beløb",
+          "paid_field": "Felt til »betalt«",
+          "users": "Vis også for"
+        },
+        "data_description": {
+          "due_field": "Et felt af typen »Dato«.",
+          "amount_field": "Et felt af typen »Beløb«.",
+          "paid_field": "Et felt af typen »Boolesk«, afkrydset når fristen er klaret.",
+          "users": "Disse brugere kan se, søge i og sortere dokumenterne i kortene ud over administratorerne."
+        }
+      }
+    },
+    "abort": {
+      "cannot_connect": "Paperless-ngx kunne ikke nås."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "to_sort": {
+        "name": "Dokumenter til sortering"
+      },
+      "total": {
+        "name": "Dokumenter"
+      },
+      "next_deadline": {
+        "name": "Næste frist"
+      }
+    }
+  }
+}

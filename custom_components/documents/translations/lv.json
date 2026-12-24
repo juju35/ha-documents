@@ -1,0 +1,110 @@
+{
+  "title": "Dokumenti",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Savienojums ar Paperless-ngx",
+        "description": "Adrese, kurā atverat Paperless-ngx, un API marķieris: Paperless-ngx augšējā labajā stūrī jūsu vārds, pēc tam Mans profils.",
+        "data": {
+          "url": "Adrese",
+          "token": "API marķieris",
+          "verify_ssl": "Pārbaudīt SSL sertifikātu"
+        },
+        "data_description": {
+          "url": "Piemēram, {example}",
+          "token": "Integrācija redz un maina to, ko drīkst redzēt un mainīt šis lietotājs.",
+          "verify_ssl": "Izslēdziet pašparakstītam sertifikātam."
+        }
+      },
+      "fields": {
+        "title": "Jūsu dokumenti",
+        "description": "Kuri Paperless-ngx pielāgotie lauki satur termiņu un summu? Ja to nav, vispirms izveidojiet tos tur.",
+        "data": {
+          "due_field": "Termiņa lauks",
+          "amount_field": "Summas lauks",
+          "paid_field": "Lauks “samaksāts”",
+          "users": "Rādīt arī"
+        },
+        "data_description": {
+          "due_field": "Lauks ar veidu “Datums”.",
+          "amount_field": "Lauks ar veidu “Naudas summa”.",
+          "paid_field": "Lauks ar veidu “Jā/nē”, atzīmēts, kad viss nokārtots.",
+          "users": "Šie lietotāji papildus administratoriem redzēs, meklēs un kārtos dokumentus kartītēs."
+        }
+      },
+      "reconfigure": {
+        "title": "Mainīt adresi vai marķieri",
+        "description": "Adrese, kurā atverat Paperless-ngx, un API marķieris: Paperless-ngx augšējā labajā stūrī jūsu vārds, pēc tam Mans profils.",
+        "data": {
+          "url": "Adrese",
+          "token": "API marķieris",
+          "verify_ssl": "Pārbaudīt SSL sertifikātu"
+        },
+        "data_description": {
+          "url": "Piemēram, {example}",
+          "token": "Integrācija redz un maina to, ko drīkst redzēt un mainīt šis lietotājs.",
+          "verify_ssl": "Izslēdziet pašparakstītam sertifikātam."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Marķieris ir noraidīts",
+        "description": "Paperless-ngx vairs nepieņem API marķieri. Norādiet citu.",
+        "data": {
+          "token": "API marķieris"
+        },
+        "data_description": {
+          "token": "Integrācija redz un maina to, ko drīkst redzēt un mainīt šis lietotājs."
+        }
+      }
+    },
+    "error": {
+      "invalid_url": "Šī nav tīmekļa adrese.",
+      "invalid_auth": "Paperless-ngx noraida šo marķieri.",
+      "forbidden": "Šī marķiera lietotājs nedrīkst lasīt dokumentus.",
+      "too_old": "Nepieciešams Paperless-ngx 2.16 vai jaunāks.",
+      "not_paperless": "Šajā adresē nav Paperless-ngx.",
+      "cannot_connect": "Paperless-ngx nav sasniedzams."
+    },
+    "abort": {
+      "already_configured": "Šis konts jau ir iestatīts.",
+      "reconfigure_successful": "Konts ir mainīts.",
+      "reauth_successful": "Marķieris ir mainīts."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Jūsu dokumenti",
+        "description": "Kuri Paperless-ngx pielāgotie lauki satur termiņu un summu? Ja to nav, vispirms izveidojiet tos tur.",
+        "data": {
+          "due_field": "Termiņa lauks",
+          "amount_field": "Summas lauks",
+          "paid_field": "Lauks “samaksāts”",
+          "users": "Rādīt arī"
+        },
+        "data_description": {
+          "due_field": "Lauks ar veidu “Datums”.",
+          "amount_field": "Lauks ar veidu “Naudas summa”.",
+          "paid_field": "Lauks ar veidu “Jā/nē”, atzīmēts, kad viss nokārtots.",
+          "users": "Šie lietotāji papildus administratoriem redzēs, meklēs un kārtos dokumentus kartītēs."
+        }
+      }
+    },
+    "abort": {
+      "cannot_connect": "Paperless-ngx nav sasniedzams."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "to_sort": {
+        "name": "Kārtojamie dokumenti"
+      },
+      "total": {
+        "name": "Dokumenti"
+      },
+      "next_deadline": {
+        "name": "Nākamais termiņš"
+      }
+    }
+  }
+}
