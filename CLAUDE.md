@@ -55,6 +55,9 @@ carries the new version, updated together in one commit:
 ## README layout
 - Header order: H1, then the badge row, then the repo's **own logo** centered under the badges —
   `<p align="center"><img src=".../custom_components/documents/brand/icon.png" width="120"></p>`.
+- **Brand logos**: right after the own logo, a centered `<p align="center">` row of the
+  supported brands’ logos
+  (`images/*.png|svg`), each linking to the brand site where relevant.
 - Keep image `width`/`height` bounded so it doesn't render oversized (HACS/Marketplace).
 - The README is consumed by the **homeassistant-projects** showcase site at build — keep its
   structure intact. Keep the **Marketplace** install section (badge/button, "Settings →
@@ -69,6 +72,7 @@ This is a **standalone integration** (it talks to Paperless-ngx itself, with its
 - Every WebSocket command and the file view check the user (`coordinator.open_to`): administrators, plus the users of the options. Refused and unknown accounts answer the same.
 - A command only writes what was asked, and leaves the tags and the custom fields the card does not know as they are.
 - Paperless-ngx is asked with a fixed API version (`Accept`), bounded pages and bounded files; its search highlights are HTML and are turned into plain text pieces in `analysis.py`.
+- The architecture and the detailed rules are in `custom_components/documents/AGENT.md`.
 
 ## Source layout
 - The card's source is split into ES modules in `src/documents-card/` (entry `src/documents-card/index.js`), assembled by
