@@ -6,6 +6,7 @@ import "./core.js";
 import "./helpers.js";
 import "./store.js";
 import "./shadow-dom-patching.js";
+import "./scene-art.js";
 import "./scene.js";
 import "./styles.js";
 import "./base-card.js";

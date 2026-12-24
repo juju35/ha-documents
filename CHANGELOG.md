@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.1.0 - 2026-12-24
+
+### Features
+
+- The header is drawn anew: a study with its binders, the scanner on its desk, a banker's lamp and an open filing cabinet, by day and by night
+- The calendar of the header names the month of the next deadline, or today's
+
+### Fixes
+
+- On narrow cards, the calendar is no longer under the search button
+
 ## 1.0.0 - 2026-12-24
 
 ### Features
