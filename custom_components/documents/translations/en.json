@@ -1,0 +1,110 @@
+{
+  "title": "Documents",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to Paperless-ngx",
+        "description": "The address you open Paperless-ngx at, and an API token: in Paperless-ngx, your name at the top right, then My profile.",
+        "data": {
+          "url": "Address",
+          "token": "API token",
+          "verify_ssl": "Verify the SSL certificate"
+        },
+        "data_description": {
+          "url": "For example {example}",
+          "token": "The integration sees and changes what this user may see and change.",
+          "verify_ssl": "Turn it off for a self-signed certificate."
+        }
+      },
+      "fields": {
+        "title": "Your documents",
+        "description": "Which custom fields of Paperless-ngx hold the deadline and the amount? Create them there first if you have none.",
+        "data": {
+          "due_field": "Deadline field",
+          "amount_field": "Amount field",
+          "paid_field": "Paid field",
+          "users": "Also show to"
+        },
+        "data_description": {
+          "due_field": "A field of the « Date » kind.",
+          "amount_field": "A field of the « Monetary » kind.",
+          "paid_field": "A field of the « Boolean » kind, ticked once the deadline is done with.",
+          "users": "These users will see, search and sort the documents in the cards, besides the administrators."
+        }
+      },
+      "reconfigure": {
+        "title": "Change the address or the token",
+        "description": "The address you open Paperless-ngx at, and an API token: in Paperless-ngx, your name at the top right, then My profile.",
+        "data": {
+          "url": "Address",
+          "token": "API token",
+          "verify_ssl": "Verify the SSL certificate"
+        },
+        "data_description": {
+          "url": "For example {example}",
+          "token": "The integration sees and changes what this user may see and change.",
+          "verify_ssl": "Turn it off for a self-signed certificate."
+        }
+      },
+      "reauth_confirm": {
+        "title": "The token is refused",
+        "description": "Paperless-ngx no longer accepts the API token. Give another one.",
+        "data": {
+          "token": "API token"
+        },
+        "data_description": {
+          "token": "The integration sees and changes what this user may see and change."
+        }
+      }
+    },
+    "error": {
+      "invalid_url": "This is not a web address.",
+      "invalid_auth": "Paperless-ngx refuses this token.",
+      "forbidden": "This token's user may not read the documents.",
+      "too_old": "Paperless-ngx 2.16 or later is required.",
+      "not_paperless": "There is no Paperless-ngx at this address.",
+      "cannot_connect": "Paperless-ngx could not be reached."
+    },
+    "abort": {
+      "already_configured": "This account is already set up.",
+      "reconfigure_successful": "The account was changed.",
+      "reauth_successful": "The token was changed."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Your documents",
+        "description": "Which custom fields of Paperless-ngx hold the deadline and the amount? Create them there first if you have none.",
+        "data": {
+          "due_field": "Deadline field",
+          "amount_field": "Amount field",
+          "paid_field": "Paid field",
+          "users": "Also show to"
+        },
+        "data_description": {
+          "due_field": "A field of the « Date » kind.",
+          "amount_field": "A field of the « Monetary » kind.",
+          "paid_field": "A field of the « Boolean » kind, ticked once the deadline is done with.",
+          "users": "These users will see, search and sort the documents in the cards, besides the administrators."
+        }
+      }
+    },
+    "abort": {
+      "cannot_connect": "Paperless-ngx could not be reached."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "to_sort": {
+        "name": "Documents to sort"
+      },
+      "total": {
+        "name": "Documents"
+      },
+      "next_deadline": {
+        "name": "Next deadline"
+      }
+    }
+  }
+}

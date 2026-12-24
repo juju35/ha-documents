@@ -1,0 +1,110 @@
+{
+  "title": "Documenten",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Verbinden met Paperless-ngx",
+        "description": "Het adres waarop u Paperless-ngx opent, en een API-token: in Paperless-ngx uw naam rechtsboven, dan Mijn profiel.",
+        "data": {
+          "url": "Adres",
+          "token": "API-token",
+          "verify_ssl": "SSL-certificaat controleren"
+        },
+        "data_description": {
+          "url": "Bijvoorbeeld {example}",
+          "token": "De integratie ziet en wijzigt wat deze gebruiker mag zien en wijzigen.",
+          "verify_ssl": "Zet dit uit bij een zelfondertekend certificaat."
+        }
+      },
+      "fields": {
+        "title": "Uw documenten",
+        "description": "Welke aangepaste velden van Paperless-ngx bevatten de vervaldatum en het bedrag? Maak ze daar eerst aan als u er geen hebt.",
+        "data": {
+          "due_field": "Veld voor de vervaldatum",
+          "amount_field": "Veld voor het bedrag",
+          "paid_field": "Veld 'betaald'",
+          "users": "Ook tonen aan"
+        },
+        "data_description": {
+          "due_field": "Een veld van het type 'Datum'.",
+          "amount_field": "Een veld van het type 'Valuta'.",
+          "paid_field": "Een veld van het type 'Boolean', aangevinkt zodra het is afgehandeld.",
+          "users": "Deze gebruikers zien, doorzoeken en sorteren de documenten in de kaarten, naast de beheerders."
+        }
+      },
+      "reconfigure": {
+        "title": "Adres of token wijzigen",
+        "description": "Het adres waarop u Paperless-ngx opent, en een API-token: in Paperless-ngx uw naam rechtsboven, dan Mijn profiel.",
+        "data": {
+          "url": "Adres",
+          "token": "API-token",
+          "verify_ssl": "SSL-certificaat controleren"
+        },
+        "data_description": {
+          "url": "Bijvoorbeeld {example}",
+          "token": "De integratie ziet en wijzigt wat deze gebruiker mag zien en wijzigen.",
+          "verify_ssl": "Zet dit uit bij een zelfondertekend certificaat."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Het token wordt geweigerd",
+        "description": "Paperless-ngx accepteert het API-token niet meer. Geef een ander op.",
+        "data": {
+          "token": "API-token"
+        },
+        "data_description": {
+          "token": "De integratie ziet en wijzigt wat deze gebruiker mag zien en wijzigen."
+        }
+      }
+    },
+    "error": {
+      "invalid_url": "Dit is geen webadres.",
+      "invalid_auth": "Paperless-ngx weigert dit token.",
+      "forbidden": "De gebruiker van dit token mag de documenten niet lezen.",
+      "too_old": "Paperless-ngx 2.16 of nieuwer is vereist.",
+      "not_paperless": "Er is geen Paperless-ngx op dit adres.",
+      "cannot_connect": "Paperless-ngx is niet bereikbaar."
+    },
+    "abort": {
+      "already_configured": "Dit account is al ingesteld.",
+      "reconfigure_successful": "Het account is gewijzigd.",
+      "reauth_successful": "Het token is gewijzigd."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Uw documenten",
+        "description": "Welke aangepaste velden van Paperless-ngx bevatten de vervaldatum en het bedrag? Maak ze daar eerst aan als u er geen hebt.",
+        "data": {
+          "due_field": "Veld voor de vervaldatum",
+          "amount_field": "Veld voor het bedrag",
+          "paid_field": "Veld 'betaald'",
+          "users": "Ook tonen aan"
+        },
+        "data_description": {
+          "due_field": "Een veld van het type 'Datum'.",
+          "amount_field": "Een veld van het type 'Valuta'.",
+          "paid_field": "Een veld van het type 'Boolean', aangevinkt zodra het is afgehandeld.",
+          "users": "Deze gebruikers zien, doorzoeken en sorteren de documenten in de kaarten, naast de beheerders."
+        }
+      }
+    },
+    "abort": {
+      "cannot_connect": "Paperless-ngx is niet bereikbaar."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "to_sort": {
+        "name": "Te sorteren documenten"
+      },
+      "total": {
+        "name": "Documenten"
+      },
+      "next_deadline": {
+        "name": "Volgende vervaldatum"
+      }
+    }
+  }
+}

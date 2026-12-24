@@ -1,0 +1,110 @@
+{
+  "title": "Dokumenty",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Pripojenie k Paperless-ngx",
+        "description": "Adresa, na ktorej otvárate Paperless-ngx, a token API: v Paperless-ngx vaše meno vpravo hore, potom Môj profil.",
+        "data": {
+          "url": "Adresa",
+          "token": "Token API",
+          "verify_ssl": "Overovať certifikát SSL"
+        },
+        "data_description": {
+          "url": "Napríklad {example}",
+          "token": "Integrácia vidí a mení to, čo môže vidieť a meniť tento používateľ.",
+          "verify_ssl": "Vypnite pri certifikáte podpísanom sebou samým."
+        }
+      },
+      "fields": {
+        "title": "Vaše dokumenty",
+        "description": "Ktoré vlastné polia Paperless-ngx obsahujú termín a sumu? Ak ich nemáte, najprv ich tam vytvorte.",
+        "data": {
+          "due_field": "Pole termínu",
+          "amount_field": "Pole sumy",
+          "paid_field": "Pole „zaplatené“",
+          "users": "Zobraziť aj pre"
+        },
+        "data_description": {
+          "due_field": "Pole typu „Dátum“.",
+          "amount_field": "Pole typu „Mena“.",
+          "paid_field": "Pole typu „Áno/nie“, zaškrtnuté po vybavení.",
+          "users": "Títo používatelia uvidia, budú prehľadávať a triediť dokumenty v kartách, okrem správcov."
+        }
+      },
+      "reconfigure": {
+        "title": "Zmeniť adresu alebo token",
+        "description": "Adresa, na ktorej otvárate Paperless-ngx, a token API: v Paperless-ngx vaše meno vpravo hore, potom Môj profil.",
+        "data": {
+          "url": "Adresa",
+          "token": "Token API",
+          "verify_ssl": "Overovať certifikát SSL"
+        },
+        "data_description": {
+          "url": "Napríklad {example}",
+          "token": "Integrácia vidí a mení to, čo môže vidieť a meniť tento používateľ.",
+          "verify_ssl": "Vypnite pri certifikáte podpísanom sebou samým."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Token je odmietnutý",
+        "description": "Paperless-ngx už neprijíma token API. Zadajte iný.",
+        "data": {
+          "token": "Token API"
+        },
+        "data_description": {
+          "token": "Integrácia vidí a mení to, čo môže vidieť a meniť tento používateľ."
+        }
+      }
+    },
+    "error": {
+      "invalid_url": "Toto nie je webová adresa.",
+      "invalid_auth": "Paperless-ngx tento token odmieta.",
+      "forbidden": "Používateľ tohto tokenu nesmie čítať dokumenty.",
+      "too_old": "Vyžaduje sa Paperless-ngx 2.16 alebo novší.",
+      "not_paperless": "Na tejto adrese nie je Paperless-ngx.",
+      "cannot_connect": "Paperless-ngx je nedostupný."
+    },
+    "abort": {
+      "already_configured": "Tento účet je už nastavený.",
+      "reconfigure_successful": "Účet bol zmenený.",
+      "reauth_successful": "Token bol zmenený."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Vaše dokumenty",
+        "description": "Ktoré vlastné polia Paperless-ngx obsahujú termín a sumu? Ak ich nemáte, najprv ich tam vytvorte.",
+        "data": {
+          "due_field": "Pole termínu",
+          "amount_field": "Pole sumy",
+          "paid_field": "Pole „zaplatené“",
+          "users": "Zobraziť aj pre"
+        },
+        "data_description": {
+          "due_field": "Pole typu „Dátum“.",
+          "amount_field": "Pole typu „Mena“.",
+          "paid_field": "Pole typu „Áno/nie“, zaškrtnuté po vybavení.",
+          "users": "Títo používatelia uvidia, budú prehľadávať a triediť dokumenty v kartách, okrem správcov."
+        }
+      }
+    },
+    "abort": {
+      "cannot_connect": "Paperless-ngx je nedostupný."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "to_sort": {
+        "name": "Dokumenty na triedenie"
+      },
+      "total": {
+        "name": "Dokumenty"
+      },
+      "next_deadline": {
+        "name": "Najbližší termín"
+      }
+    }
+  }
+}

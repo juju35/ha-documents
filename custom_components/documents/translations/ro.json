@@ -1,0 +1,110 @@
+{
+  "title": "Documente",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Conectare la Paperless-ngx",
+        "description": "Adresa la care deschideți Paperless-ngx și un token API: în Paperless-ngx, numele dvs. din dreapta sus, apoi Profilul meu.",
+        "data": {
+          "url": "Adresă",
+          "token": "Token API",
+          "verify_ssl": "Verifică certificatul SSL"
+        },
+        "data_description": {
+          "url": "De exemplu {example}",
+          "token": "Integrarea vede și modifică ceea ce acest utilizator poate vedea și modifica.",
+          "verify_ssl": "Dezactivați pentru un certificat autosemnat."
+        }
+      },
+      "fields": {
+        "title": "Documentele dvs.",
+        "description": "Ce câmpuri personalizate din Paperless-ngx conțin scadența și suma? Creați-le mai întâi acolo dacă nu aveți.",
+        "data": {
+          "due_field": "Câmpul scadenței",
+          "amount_field": "Câmpul sumei",
+          "paid_field": "Câmpul „plătit”",
+          "users": "Arată și pentru"
+        },
+        "data_description": {
+          "due_field": "Un câmp de tip „Dată”.",
+          "amount_field": "Un câmp de tip „Monetar”.",
+          "paid_field": "Un câmp de tip „Boolean”, bifat când scadența este rezolvată.",
+          "users": "Acești utilizatori vor vedea, căuta și sorta documentele în carduri, pe lângă administratori."
+        }
+      },
+      "reconfigure": {
+        "title": "Schimbă adresa sau tokenul",
+        "description": "Adresa la care deschideți Paperless-ngx și un token API: în Paperless-ngx, numele dvs. din dreapta sus, apoi Profilul meu.",
+        "data": {
+          "url": "Adresă",
+          "token": "Token API",
+          "verify_ssl": "Verifică certificatul SSL"
+        },
+        "data_description": {
+          "url": "De exemplu {example}",
+          "token": "Integrarea vede și modifică ceea ce acest utilizator poate vedea și modifica.",
+          "verify_ssl": "Dezactivați pentru un certificat autosemnat."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Tokenul este refuzat",
+        "description": "Paperless-ngx nu mai acceptă tokenul API. Introduceți altul.",
+        "data": {
+          "token": "Token API"
+        },
+        "data_description": {
+          "token": "Integrarea vede și modifică ceea ce acest utilizator poate vedea și modifica."
+        }
+      }
+    },
+    "error": {
+      "invalid_url": "Aceasta nu este o adresă web.",
+      "invalid_auth": "Paperless-ngx refuză acest token.",
+      "forbidden": "Utilizatorul acestui token nu poate citi documentele.",
+      "too_old": "Este necesar Paperless-ngx 2.16 sau mai nou.",
+      "not_paperless": "Nu există niciun Paperless-ngx la această adresă.",
+      "cannot_connect": "Paperless-ngx nu poate fi contactat."
+    },
+    "abort": {
+      "already_configured": "Acest cont este deja configurat.",
+      "reconfigure_successful": "Contul a fost modificat.",
+      "reauth_successful": "Tokenul a fost schimbat."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Documentele dvs.",
+        "description": "Ce câmpuri personalizate din Paperless-ngx conțin scadența și suma? Creați-le mai întâi acolo dacă nu aveți.",
+        "data": {
+          "due_field": "Câmpul scadenței",
+          "amount_field": "Câmpul sumei",
+          "paid_field": "Câmpul „plătit”",
+          "users": "Arată și pentru"
+        },
+        "data_description": {
+          "due_field": "Un câmp de tip „Dată”.",
+          "amount_field": "Un câmp de tip „Monetar”.",
+          "paid_field": "Un câmp de tip „Boolean”, bifat când scadența este rezolvată.",
+          "users": "Acești utilizatori vor vedea, căuta și sorta documentele în carduri, pe lângă administratori."
+        }
+      }
+    },
+    "abort": {
+      "cannot_connect": "Paperless-ngx nu poate fi contactat."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "to_sort": {
+        "name": "Documente de sortat"
+      },
+      "total": {
+        "name": "Documente"
+      },
+      "next_deadline": {
+        "name": "Următoarea scadență"
+      }
+    }
+  }
+}

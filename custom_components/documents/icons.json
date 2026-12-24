@@ -1,0 +1,9 @@
+{
+  "entity": {
+    "sensor": {
+      "to_sort": { "default": "mdi:inbox-arrow-down" },
+      "total": { "default": "mdi:file-document-multiple-outline" },
+      "next_deadline": { "default": "mdi:calendar-alert" }
+    }
+  }
+}

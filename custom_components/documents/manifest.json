@@ -1,0 +1,15 @@
+{
+  "domain": "documents",
+  "name": "Documents",
+  "after_dependencies": ["lovelace"],
+  "categories": ["productivity_information.documents_photos"],
+  "codeowners": ["@juju35"],
+  "config_flow": true,
+  "dependencies": ["frontend", "http", "websocket_api"],
+  "documentation": "https://github.com/juju35/ha-documents",
+  "integration_type": "service",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/juju35/ha-documents/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}

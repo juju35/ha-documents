@@ -1,0 +1,110 @@
+{
+  "title": "Dokumenti",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Povezivanje sa Paperless-ngx",
+        "description": "Adresa na kojoj otvarate Paperless-ngx i API token: u Paperless-ngx kliknite na svoje ime gore desno, pa na Moj profil.",
+        "data": {
+          "url": "Adresa",
+          "token": "API token",
+          "verify_ssl": "Proveri SSL sertifikat"
+        },
+        "data_description": {
+          "url": "Na primer {example}",
+          "token": "Integracija vidi i menja ono što ovaj korisnik sme da vidi i menja.",
+          "verify_ssl": "Isključite za samopotpisan sertifikat."
+        }
+      },
+      "fields": {
+        "title": "Vaši dokumenti",
+        "description": "Koja prilagođena polja u Paperless-ngx sadrže rok i iznos? Prvo ih tamo napravite ako ih nemate.",
+        "data": {
+          "due_field": "Polje za rok",
+          "amount_field": "Polje za iznos",
+          "paid_field": "Polje „plaćeno“",
+          "users": "Prikaži i korisnicima"
+        },
+        "data_description": {
+          "due_field": "Polje tipa „Datum“.",
+          "amount_field": "Polje tipa „Novac“.",
+          "paid_field": "Polje tipa „Da/ne“, označeno kada je obaveza završena.",
+          "users": "Ovi korisnici će videti, pretraživati i razvrstavati dokumente u karticama, pored administratora."
+        }
+      },
+      "reconfigure": {
+        "title": "Promeni adresu ili token",
+        "description": "Adresa na kojoj otvarate Paperless-ngx i API token: u Paperless-ngx kliknite na svoje ime gore desno, pa na Moj profil.",
+        "data": {
+          "url": "Adresa",
+          "token": "API token",
+          "verify_ssl": "Proveri SSL sertifikat"
+        },
+        "data_description": {
+          "url": "Na primer {example}",
+          "token": "Integracija vidi i menja ono što ovaj korisnik sme da vidi i menja.",
+          "verify_ssl": "Isključite za samopotpisan sertifikat."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Token je odbijen",
+        "description": "Paperless-ngx više ne prihvata API token. Unesite drugi.",
+        "data": {
+          "token": "API token"
+        },
+        "data_description": {
+          "token": "Integracija vidi i menja ono što ovaj korisnik sme da vidi i menja."
+        }
+      }
+    },
+    "error": {
+      "invalid_url": "Ovo nije veb adresa.",
+      "invalid_auth": "Paperless-ngx odbija ovaj token.",
+      "forbidden": "Korisnik ovog tokena ne sme da čita dokumente.",
+      "too_old": "Potreban je Paperless-ngx 2.16 ili noviji.",
+      "not_paperless": "Na ovoj adresi nema Paperless-ngx.",
+      "cannot_connect": "Paperless-ngx nije dostupan."
+    },
+    "abort": {
+      "already_configured": "Ovaj nalog je već podešen.",
+      "reconfigure_successful": "Nalog je promenjen.",
+      "reauth_successful": "Token je promenjen."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Vaši dokumenti",
+        "description": "Koja prilagođena polja u Paperless-ngx sadrže rok i iznos? Prvo ih tamo napravite ako ih nemate.",
+        "data": {
+          "due_field": "Polje za rok",
+          "amount_field": "Polje za iznos",
+          "paid_field": "Polje „plaćeno“",
+          "users": "Prikaži i korisnicima"
+        },
+        "data_description": {
+          "due_field": "Polje tipa „Datum“.",
+          "amount_field": "Polje tipa „Novac“.",
+          "paid_field": "Polje tipa „Da/ne“, označeno kada je obaveza završena.",
+          "users": "Ovi korisnici će videti, pretraživati i razvrstavati dokumente u karticama, pored administratora."
+        }
+      }
+    },
+    "abort": {
+      "cannot_connect": "Paperless-ngx nije dostupan."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "to_sort": {
+        "name": "Dokumenti za razvrstavanje"
+      },
+      "total": {
+        "name": "Dokumenti"
+      },
+      "next_deadline": {
+        "name": "Sledeći rok"
+      }
+    }
+  }
+}

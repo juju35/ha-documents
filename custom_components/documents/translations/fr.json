@@ -1,0 +1,110 @@
+{
+  "title": "Documents",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Se connecter à Paperless-ngx",
+        "description": "L'adresse à laquelle vous ouvrez Paperless-ngx, et un jeton d'API : dans Paperless-ngx, votre nom en haut à droite, puis Mon profil.",
+        "data": {
+          "url": "Adresse",
+          "token": "Jeton d'API",
+          "verify_ssl": "Vérifier le certificat SSL"
+        },
+        "data_description": {
+          "url": "Par exemple {example}",
+          "token": "L'intégration voit et modifie ce que cet utilisateur peut voir et modifier.",
+          "verify_ssl": "À désactiver pour un certificat autosigné."
+        }
+      },
+      "fields": {
+        "title": "Vos documents",
+        "description": "Quels champs personnalisés de Paperless-ngx contiennent l'échéance et le montant ? Créez-les d'abord là-bas si vous n'en avez pas.",
+        "data": {
+          "due_field": "Champ de l'échéance",
+          "amount_field": "Champ du montant",
+          "paid_field": "Champ « payé »",
+          "users": "Montrer aussi à"
+        },
+        "data_description": {
+          "due_field": "Un champ de type « Date ».",
+          "amount_field": "Un champ de type « Monétaire ».",
+          "paid_field": "Un champ de type « Booléen », coché une fois l'échéance réglée.",
+          "users": "Ces utilisateurs verront, chercheront et classeront les documents dans les cartes, en plus des administrateurs."
+        }
+      },
+      "reconfigure": {
+        "title": "Changer l'adresse ou le jeton",
+        "description": "L'adresse à laquelle vous ouvrez Paperless-ngx, et un jeton d'API : dans Paperless-ngx, votre nom en haut à droite, puis Mon profil.",
+        "data": {
+          "url": "Adresse",
+          "token": "Jeton d'API",
+          "verify_ssl": "Vérifier le certificat SSL"
+        },
+        "data_description": {
+          "url": "Par exemple {example}",
+          "token": "L'intégration voit et modifie ce que cet utilisateur peut voir et modifier.",
+          "verify_ssl": "À désactiver pour un certificat autosigné."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Le jeton est refusé",
+        "description": "Paperless-ngx n'accepte plus le jeton d'API. Donnez-en un autre.",
+        "data": {
+          "token": "Jeton d'API"
+        },
+        "data_description": {
+          "token": "L'intégration voit et modifie ce que cet utilisateur peut voir et modifier."
+        }
+      }
+    },
+    "error": {
+      "invalid_url": "Ce n'est pas une adresse web.",
+      "invalid_auth": "Paperless-ngx refuse ce jeton.",
+      "forbidden": "L'utilisateur de ce jeton ne peut pas lire les documents.",
+      "too_old": "Paperless-ngx 2.16 ou plus récent est nécessaire.",
+      "not_paperless": "Il n'y a pas de Paperless-ngx à cette adresse.",
+      "cannot_connect": "Paperless-ngx est injoignable."
+    },
+    "abort": {
+      "already_configured": "Ce compte est déjà configuré.",
+      "reconfigure_successful": "Le compte a été modifié.",
+      "reauth_successful": "Le jeton a été changé."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Vos documents",
+        "description": "Quels champs personnalisés de Paperless-ngx contiennent l'échéance et le montant ? Créez-les d'abord là-bas si vous n'en avez pas.",
+        "data": {
+          "due_field": "Champ de l'échéance",
+          "amount_field": "Champ du montant",
+          "paid_field": "Champ « payé »",
+          "users": "Montrer aussi à"
+        },
+        "data_description": {
+          "due_field": "Un champ de type « Date ».",
+          "amount_field": "Un champ de type « Monétaire ».",
+          "paid_field": "Un champ de type « Booléen », coché une fois l'échéance réglée.",
+          "users": "Ces utilisateurs verront, chercheront et classeront les documents dans les cartes, en plus des administrateurs."
+        }
+      }
+    },
+    "abort": {
+      "cannot_connect": "Paperless-ngx est injoignable."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "to_sort": {
+        "name": "Documents à trier"
+      },
+      "total": {
+        "name": "Documents"
+      },
+      "next_deadline": {
+        "name": "Prochaine échéance"
+      }
+    }
+  }
+}
