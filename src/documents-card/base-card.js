@@ -4,7 +4,7 @@
 // ---------------------------------------------------------------------------
 import { ICONS } from "./core.js";
 import { esc, fmtLang, navigate, plural, svgIcon, t } from "./helpers.js";
-import { groundTile, sceneSvg, wallColour } from "./scene.js";
+import { sceneStyle, sceneSvg } from "./scene.js";
 import { inDialog, morph, watchOutside } from "./shadow-dom-patching.js";
 import { store } from "./store.js";
 import { BANNER_STYLE, BASE_STYLE, CARD_STYLE, COMMON_STYLE, textWidth } from "./styles.js";
@@ -254,10 +254,15 @@ export class IllustratedCard extends HTMLElement {
     if (this._config.illustration === false) return `<div class="header">${this._titleBlock()}${tools}</div>`;
     const night = this._night();
     return `<div class="banner${night ? " night" : ""}">
-      <div class="scene-box">${sceneSvg(this._scene(), night)}</div>
+      <div class="scene-box"><div class="scene-art"></div>${sceneSvg(this._scene(), night, this._sceneInfo())}</div>
       <div class="strip"></div>
       <div class="head">${this._titleBlock()}</div>${tools}
     </div>`;
+  }
+
+  // What the scene tells beside its state.
+  _sceneInfo() {
+    return {};
   }
 
   // The round buttons of the header, at its top right corner.
@@ -286,10 +291,9 @@ export class IllustratedCard extends HTMLElement {
   }
 
   _render() {
-    const night = this._night();
-    const styles = `<style>${COMMON_STYLE}${BANNER_STYLE}  .banner { --wall: ${wallColour(night)}; --ground: ${groundTile(night)}; }
-${BASE_STYLE}${CARD_STYLE}</style>`;
     const empty = this._emptyText();
+    const art = empty || this._config.illustration === false ? "" : `${sceneStyle(this._scene(), this._night())}\n`;
+    const styles = `<style>${COMMON_STYLE}${BANNER_STYLE}${art}${BASE_STYLE}${CARD_STYLE}</style>`;
     if (empty) return `${styles}<ha-card><div class="warning">${esc(empty)}</div></ha-card>`;
     const popup = this._detail ? this._detailHtml() : "";
     const body = this._isFolded() ? this._miniLine() : `<div class="content">${this._errorNote()}${this._body()}</div>`;

@@ -51,13 +51,13 @@ export const PILL_STYLE = `
 // The illustrated header, the same on both cards: 90 px, the title on the wall at its left, the scene at its right down to
 // a 10 px ground edge to edge. The scene is anchored to the right edge: a narrower card shows less of it.
 export const BANNER_STYLE = `
-  .banner { position: relative; height: 90px; overflow: hidden; --strip-h: 10px; --scene-w: 258px; --shift: 0px;
-            --sky-text: #10273b; --sky-muted: #33495c; background: var(--wall); }
+  .banner { position: relative; height: 90px; overflow: hidden; --strip-h: 10px; --scene-w: 260px; --shift: 0px;
+            --sky-text: #10273b; --sky-muted: #33495c; }
   .banner.night { --sky-text: #ffffff; --sky-muted: #d5dde6; }
   .banner .scene-box { position: absolute; right: 0; top: 0; height: 80px; width: var(--scene-w); overflow: hidden;
                        -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fade, 0px)); mask-image: linear-gradient(90deg, transparent, #000 var(--fade, 0px)); }
-  .banner .scene { position: absolute; right: calc(-1 * var(--shift)); top: 0; width: 520px; height: 80px; font-family: Roboto, Arial, sans-serif; }
-  .strip { position: absolute; left: 0; right: 0; bottom: 0; height: var(--strip-h); background: var(--ground) right 0 top 0 / 16px 10px repeat-x; }
+  .banner .scene-art, .banner .scene { position: absolute; right: calc(-1 * var(--shift)); top: 0; width: 520px; height: 80px; }
+  .strip { position: absolute; left: 0; right: 0; bottom: 0; height: var(--strip-h); }
   .head { position: absolute; z-index: 1; left: 0; top: 0; bottom: var(--strip-h); box-sizing: border-box; right: calc(var(--scene-w) + 2px);
           display: flex; align-items: center; gap: 10px; padding: 6px 0 6px 12px; min-width: 0; color: var(--sky-text); }
   .badge { width: 40px; height: 40px; flex: none; border-radius: 50%; display: grid; place-items: center; color: var(--c); background: rgba(255,255,255,.8); }
@@ -79,9 +79,9 @@ ${PILL_STYLE}  .titles.below .trow { display: contents; }
   .stats { display: flex; flex-wrap: wrap; max-height: 32px; overflow: hidden; margin-left: -10px; font-size: 12px; line-height: 16px; color: var(--sky-muted); }
   .stats span { box-sizing: border-box; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .stats span::before { content: "·"; display: inline-block; width: 10px; text-align: center; }
-  /* The scanner goes first, the cabinet and the calendar stay in sight. */
-  @container (max-width: 459px) { .banner { --scene-w: 150px; --fade: 14px; } }
-  @container (max-width: 339px) { .banner { --scene-w: 96px; } }
+  /* The scanner and the calendar stay in sight: the cabinet goes first, then the scanner. */
+  @container (max-width: 459px) { .banner { --scene-w: 150px; --shift: 36px; --fade: 14px; } }
+  @container (max-width: 339px) { .banner { --scene-w: 96px; --shift: 36px; } }
   @container (max-width: 279px) { .banner .scene-box { display: none; } .banner { --scene-w: 0px; } .banner:has(> .t1) { --scene-w: 32px; } .banner:has(> .t2) { --scene-w: 64px; } }
   /* Two buttons stacked rather than a title of two letters. */
   @container (max-width: 209px) { .tools { flex-direction: column; } .banner:has(> .t2) { --scene-w: 32px; } }

@@ -153,9 +153,19 @@ export class DocumentsCard extends IllustratedCard {
   }
 
   _scene() {
+    return this._soon ? "due" : this._account.to_sort ? "sort" : "ok";
+  }
+
+  // The calendar shows the next deadline, or today.
+  _sceneInfo() {
     const next = this._deadlines[0];
-    const day = next ? Number(next.due.slice(8, 10)) : this._date(this._now(), { day: "numeric" }).replace(/\D/g, "");
-    return `${this._soon ? "due" : this._account.to_sort ? "sort" : "ok"} ${day}`;
+    const at = next ? Date.parse(`${next.due.slice(0, 10)}T12:00:00Z`) : this._now();
+    const part = (options) => this._date(at, options);
+    return {
+      month: part({ month: "short" }).replace(/\./g, "").toLocaleUpperCase(this._loc()),
+      day: next ? this._num(Number(next.due.slice(8, 10))) : part({ day: "numeric" }).replace(/[^\p{Nd}]/gu, ""),
+      year: new Date(this._now()).getFullYear(),
+    };
   }
 
   _headButtons() {

@@ -39,7 +39,7 @@ Home Assistant integration that brings the **papers of the house** kept in [Pape
 - **Kept to the users you choose**: the administrators only by default; the others see nothing, neither the documents nor that there are any
 - `custom:documents-card` and `custom:documents-mini-card`, **shipped with the integration** and loaded automatically, with a visual editor
 - **Sensors** for your automations: documents to sort, documents, next deadline; none holds a title
-- **Illustrated header**: a study where the scanner works while there are documents to sort, the day of the next deadline on the calendar; night with a dark theme
+- **Illustrated header**: a study where the scanner works while there are documents to sort, the next deadline on the calendar, ringed when it is near; night with a dark theme
 - **Local**: Home Assistant talks to your own Paperless-ngx, and to nothing else
 - English, French, German, Spanish, Serbian (Cyrillic and Latin), Italian, Dutch, Portuguese, Polish, Romanian, Danish, Swedish, Bulgarian, Russian, Ukrainian, Hungarian, Slovak, Czech, Slovenian, Latvian and Greek
 

@@ -6,7 +6,7 @@ from datetime import timedelta
 from typing import Final
 
 DOMAIN: Final = "documents"
-VERSION: Final = "1.0.0"
+VERSION: Final = "1.1.0"
 
 # The custom fields of Paperless-ngx that hold the deadline (a date), the amount (monetary) and whether it is done
 # (a boolean): their id, or None.

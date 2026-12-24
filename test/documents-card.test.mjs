@@ -3,7 +3,7 @@ import { beforeEach, test } from "node:test";
 import { mockHass, NOW } from "../scripts/screenshots/mock.mjs";
 import { load } from "./load.mjs";
 
-const dc = load(["store", "STRINGS", "ICONS", "sceneSvg", "DocumentsCard", "DocumentsMiniCard", "DocumentsMiniCardEditor", "releaseSubscription"]);
+const dc = load(["store", "STRINGS", "ICONS", "sceneSvg", "sceneStyle", "nightColour", "DocumentsCard", "DocumentsMiniCard", "DocumentsMiniCardEditor", "releaseSubscription"]);
 beforeEach(() => {
   Object.assign(dc.store, { accounts: null, unsubscribe: null, pending: false, retry: null });
   dc.store.cards.clear();
@@ -201,8 +201,24 @@ test("the mini card: the deadline near, else the document to sort", async () => 
 });
 
 test("the scene follows the state, day and night", () => {
-  for (const state of ["sort 12", "due 27", "ok 23"]) for (const night of [false, true]) assert.doesNotMatch(dc.sceneSvg(state, night), /undefined|NaN| id="/);
-  assert.match(dc.sceneSvg("due 27", false), />27</);
+  for (const state of ["sort", "due", "ok"]) for (const night of [false, true]) assert.doesNotMatch(dc.sceneSvg(state, night, { month: "JUN", day: "27", year: 2026 }), /undefined|NaN| id="/);
+  assert.match(dc.sceneSvg("due", false, { day: "27" }), />27</);
+});
+
+test("the images of the scene: well-formed, darker by night, with the gradients they use", () => {
+  for (const s of ["sort", "due", "ok"])
+    for (const night of [false, true]) {
+      const images = [...dc.sceneStyle(s, night).matchAll(/url\("data:image\/svg\+xml,([^"]+)"\)/g)].map((m) => decodeURIComponent(m[1]));
+      assert.equal(images.length, 3);
+      for (const svg of images) {
+        assert.doesNotMatch(svg, /undefined|NaN|\[object/);
+        const ids = new Set([...svg.matchAll(/ id='(\w+)'/g)].map((m) => m[1]));
+        for (const [, id] of svg.matchAll(/url\(#(\w+)\)/g)) assert.ok(ids.has(id), id);
+        assert.equal((svg.match(/<g[ >]/g) || []).length, (svg.match(/<\/g>/g) || []).length);
+      }
+    }
+  assert.notEqual(dc.sceneStyle("sort", false), dc.sceneStyle("sort", true));
+  assert.equal(dc.nightColour("#ffffff", true), "#363b4a");
 });
 
 test("the editor names every field", () => {
