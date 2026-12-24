@@ -74,7 +74,7 @@ async def test_the_address_is_not_logged(hass: HomeAssistant, caplog: pytest.Log
     assert "127.0.0.1" not in entry.reason + caplog.text
     # Recent versions of Home Assistant log the whole trace.
     with pytest.raises(PaperlessError) as raised:
-        await PaperlessApi(async_get_clientsession(hass), "http://127.0.0.1:9", TOKEN).async_statistics()
+        await PaperlessApi(async_get_clientsession(hass), entry.data["url"], TOKEN).async_statistics()
     assert "127.0.0.1" not in "".join(traceback.format_exception(raised.value))
 
 
