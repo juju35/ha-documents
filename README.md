@@ -94,7 +94,7 @@ If your dashboards are in YAML mode, the cards are loaded on every page without 
 |---|---|
 | Deadline field | A *Date* custom field. Without it, no deadlines |
 | Amount field | A *Monetary* custom field, shown with the document |
-| Paid field | A *Boolean* custom field, ticked by the *Paid* button; a document with this box ticked leaves the deadlines |
+| Paid field | A *Boolean* custom field, ticked by the *Paid* button; a document with this box ticked leaves the deadlines. With it, a deadline missed stays for 30 days; without it, a deadline goes once its day is past |
 | Also show to | The users who see, search and sort the documents in the cards, besides the administrators |
 
 ### Card
@@ -108,6 +108,21 @@ type: custom:documents-card
 ```yaml
 type: custom:documents-mini-card
 due_soon: 14
+```
+
+Every option, at its default:
+
+```yaml
+type: custom:documents-card
+title: Documents
+due_soon: 7
+show_title: true
+show_subtitle: true
+show_inbox: true
+show_deadlines: true
+show_search: true
+illustration: true
+illustration_theme: auto
 ```
 
 | Option | Type | Default | Description |
@@ -133,7 +148,7 @@ The names below are for an account called *Alex*, in English; the ids follow the
 |---|---|
 | `sensor.alex_documents_to_sort` | Documents with an inbox tag |
 | `sensor.alex_documents` | Every document |
-| `sensor.alex_next_deadline` | The day of the next deadline; only with a deadline field |
+| `sensor.alex_next_deadline` | The day of the next deadline, or of the oldest one missed; only with a deadline field |
 
 ```yaml
 automation:
@@ -222,12 +237,17 @@ A deadline near:
 
 - **Updates**: Paperless-ngx is asked every 5 minutes, and right after a change made from a card
 - **What is read**: the latest documents to sort and the deadlines of the next 60 days, with those missed; the text of the documents is only searched by Paperless-ngx, never copied
+- **How many**: the 12 latest documents to sort are in the card, the next ones come as you file; a search gives the first 25 results, then a link to Paperless-ngx
 - **What is written**: only what you tap. *File* takes the inbox tags off, *Paid* ticks the paid field, *Correct* sends the fields you changed and leaves the others as they are
 - **Who sees it**: Home Assistant checks the user at each request, for the documents, the search and the files. The links to the pages and the files are signed and expire within a day; whoever is given one can open that document until then
 - **The sensors** are visible to every user of Home Assistant, like any entity: they hold counts and a date, no title
 - **Paperless-ngx down**: the cards keep the last documents and say that they may be out of date
 
 Paperless-ngx is a project of its own; this one is not affiliated with it. The documents of the screenshots are invented.
+
+To change the address or the token: **⋮ → Reconfigure**. When Paperless-ngx refuses the token, Home Assistant asks for another one by itself.
+
+To remove it, delete the entry in **Settings → Devices & services → Documents**: nothing is changed in Paperless-ngx.
 
 To debug:
 

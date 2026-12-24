@@ -115,6 +115,26 @@ test("correcting sends only what changed", async () => {
   assert.equal(sent(el).length, 1);
 });
 
+test("a correction refused comes back with what was typed", async () => {
+  const el = await card(dc.DocumentsCard, { state: "sort" });
+  await click(el, "edit", 1);
+  el._input({ type: "change", target: { dataset: { field: "title" }, value: "Water" } });
+  el._hass.callWS = () => Promise.reject(new Error("refused"));
+  await click(el, "save");
+  await settle();
+  const html = render(el);
+  assert.match(text(html), /refused.*Correct this document/);
+  assert.match(html, /value="Water"/);
+});
+
+test("a picture that failed stays hidden at the next render", async () => {
+  const el = await card(dc.DocumentsCard, { state: "sort" });
+  render(el);
+  const src = dc.store.accounts[0].inbox[0].thumb;
+  el._pictureFailed({ localName: "img", getAttribute: () => src, setAttribute: () => {} });
+  assert.equal(render(el).match(/draggable="false" hidden/g).length, 1);
+});
+
 test("the search: excerpts escaped, filtered by tag, an old answer dropped", async () => {
   const el = await card(dc.DocumentsCard, { state: "sort" });
   await click(el, "search");
@@ -183,6 +203,17 @@ test("the mini card: the deadline near, else the document to sort", async () => 
 test("the scene follows the state, day and night", () => {
   for (const state of ["sort 12", "due 27", "ok 23"]) for (const night of [false, true]) assert.doesNotMatch(dc.sceneSvg(state, night), /undefined|NaN| id="/);
   assert.match(dc.sceneSvg("due 27", false), />27</);
+});
+
+test("the editor names every field", () => {
+  const ed = new dc.DocumentsMiniCardEditor();
+  ed.appendChild = () => {};
+  ed._hass = mockHass();
+  ed._config = { type: "custom:documents-mini-card" };
+  ed._render();
+  const fields = ed._form.schema.flatMap((x) => x.schema ?? [x]);
+  assert.ok(fields.some((s) => s.name === "zoom"));
+  for (const s of fields) assert.notEqual(ed._form.computeLabel(s), s.name);
 });
 
 test("every language has every text, with its placeholders", () => {

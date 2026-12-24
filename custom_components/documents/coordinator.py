@@ -6,7 +6,7 @@ import asyncio
 import json
 import logging
 from dataclasses import dataclass, field
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from typing import Any
 
 from homeassistant.auth.models import User
@@ -68,6 +68,8 @@ class DocumentsCoordinator(DataUpdateCoordinator[DocumentsData]):
         self.settings: dict[str, Any] = dict(entry.options)
         self.names = Names()
         self._names_read: datetime | None = None
+        # Names still unknown after reading them again: the token's user may not see them.
+        self._hidden: set[tuple[str, int]] = set()
 
     def open_to(self, user: User | None) -> bool:
         """Whether a user may see and sort the documents: the administrators, and the users chosen in the options."""
@@ -81,10 +83,14 @@ class DocumentsCoordinator(DataUpdateCoordinator[DocumentsData]):
         )
         self._names_read = dt_util.utcnow()
 
+    def _unknown(self, raws: list[dict[str, Any]]) -> set[tuple[str, int]]:
+        return set().union(*(self.names.unknown(raw) for raw in raws))
+
     async def _async_documents(self, raws: list[dict[str, Any]]) -> list[dict[str, Any]]:
         """Documents as the card shows them; a name created since is read first."""
-        if not all(self.names.knows(raw) for raw in raws):
+        if self._unknown(raws) - self._hidden:
             await self._async_read_names()
+            self._hidden |= self._unknown(raws)
         return [document(raw, self.names, self.settings) for raw in raws]
 
     async def _async_inbox(self) -> tuple[int, list[dict[str, Any]]]:
@@ -99,8 +105,10 @@ class DocumentsCoordinator(DataUpdateCoordinator[DocumentsData]):
         if due not in self.names.fields:
             return []
         today = dt_util.now().date()
+        # Nothing would ever take a past deadline away without a field that says it is done with.
+        past = DUE_PAST if paid in self.names.fields else timedelta(0)
         query: list[Any] = [
-            [due, "gte", (today - DUE_PAST).isoformat()],
+            [due, "gte", (today - past).isoformat()],
             [due, "lte", (today + DUE_AHEAD).isoformat()],
         ]
         if paid in self.names.fields:

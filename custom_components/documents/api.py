@@ -79,7 +79,8 @@ class PaperlessApi:
                 _raise_for(response.status)
                 yield response
         except (aiohttp.ClientError, TimeoutError) as err:
-            raise PaperlessError(str(err) or type(err).__name__) from err
+            # Never the error's own text: it holds the address, and this one is logged and shown.
+            raise PaperlessError(f"Paperless-ngx could not be reached ({type(err).__name__})") from err
 
     async def _json(self, method: str, path: str, **kwargs: Any) -> Any:
         async with self._open(method, path, **kwargs) as response:

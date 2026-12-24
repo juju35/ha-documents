@@ -26,8 +26,9 @@ export class DocumentsCard extends IllustratedCard {
     // The search ({ text, count, documents, tag, all, state }) and the form ({ id, choices, … }), or null.
     this._search = null;
     this._form = null;
-    // A picture that does not come leaves the drawn page behind it.
-    this.shadowRoot.addEventListener("error", (ev) => ev.target.localName === "img" && ev.target.setAttribute("hidden", ""), true);
+    // A picture that does not come leaves the drawn page behind it, at the next renders too.
+    this._broken = new Set();
+    this.shadowRoot.addEventListener("error", (ev) => this._pictureFailed(ev.target), true);
     this.shadowRoot.addEventListener("change", (ev) => this._input(ev));
   }
 
@@ -164,9 +165,15 @@ export class DocumentsCard extends IllustratedCard {
 
   // ── Pieces ──
 
+  _pictureFailed(img) {
+    if (img.localName !== "img") return;
+    this._broken.add(img.getAttribute("src"));
+    img.setAttribute("hidden", "");
+  }
+
   // The first page of a document, over a drawn one that shows until it comes, or if it never does.
   _page(d, cls = "") {
-    return `<span class="pg ${cls}"><svg viewBox="0 0 80 106" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M10 14h30M10 22h20M10 44h60M10 51h60M10 58h52M10 65h60M10 72h40" stroke="#b9c0c5" stroke-width="2.5"/></svg><img src="${esc(d.thumb)}" alt="" loading="lazy" draggable="false"></span>`;
+    return `<span class="pg ${cls}"><svg viewBox="0 0 80 106" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M10 14h30M10 22h20M10 44h60M10 51h60M10 58h52M10 65h60M10 72h40" stroke="#b9c0c5" stroke-width="2.5"/></svg><img src="${esc(d.thumb)}" alt="" loading="lazy" draggable="false"${this._broken.has(d.thumb) ? " hidden" : ""}></span>`;
   }
 
   _chips(d, max = 4) {
@@ -352,13 +359,18 @@ export class DocumentsCard extends IllustratedCard {
   }
 
   // Only what was changed is sent: someone else may be editing the rest in Paperless-ngx.
-  _save() {
+  async _save() {
     const f = this._form;
+    if (this._busy) return;
     const changes = {};
     for (const key of ["title", "correspondent", "document_type", "due", "amount"]) if (f[key] !== f.before[key]) changes[key] = f[key];
     if (f.tags.join() !== f.before.tags.join()) changes.tags = f.tags;
     this._form = null;
-    if (Object.keys(changes).length) this._do(f.id, "edit", changes);
+    // Refused: the form comes back with what was typed.
+    if (Object.keys(changes).length && !(await this._do(f.id, "edit", changes)) && !this._form) {
+      this._form = f;
+      this._redraw();
+    }
   }
 
   _input(ev) {

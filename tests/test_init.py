@@ -53,6 +53,24 @@ async def test_a_field_deleted_since(hass: HomeAssistant, paperless) -> None:
     assert coordinator.data.to_sort == 2
 
 
+async def test_a_past_deadline_needs_a_paid_field(hass: HomeAssistant, paperless) -> None:
+    """Without one, nothing would take it away: it is left out once past."""
+    paperless.documents[3]["custom_fields"][0]["value"] = day(-3)
+    coordinator = await setup(hass, account(paperless.url))
+    assert coordinator.data.deadlines[0]["title"] == "Property tax"
+    other = await setup(hass, account(paperless.url, "other", paid_field=None))
+    assert all(d["due"] >= day(0) for d in other.data.deadlines)
+    assert other.data.deadlines
+
+
+async def test_the_address_is_not_logged(hass: HomeAssistant, caplog: pytest.LogCaptureFixture, socket_enabled) -> None:
+    entry = account("http://127.0.0.1:9")
+    entry.add_to_hass(hass)
+    await hass.config_entries.async_setup(entry.entry_id)
+    assert "could not be reached" in entry.reason
+    assert "127.0.0.1" not in entry.reason + caplog.text
+
+
 async def test_down_then_back(hass: HomeAssistant, paperless) -> None:
     entry = account(paperless.url)
     paperless.status = 500
@@ -232,6 +250,14 @@ async def test_a_new_name_is_read_at_once(hass: HomeAssistant, paperless) -> Non
     paperless.documents[2]["tags"].append(8)
     await coordinator.async_refresh()
     assert coordinator.data.inbox[0]["tags"][0]["name"] == "New"
+
+
+async def test_a_hidden_name_is_not_asked_for_each_time(hass: HomeAssistant, paperless) -> None:
+    paperless.documents[2]["tags"].append(77)
+    coordinator = await setup(hass, account(paperless.url))
+    count = sum(path == "tags/" for _, path, _ in paperless.requests)
+    await coordinator.async_refresh()
+    assert sum(path == "tags/" for _, path, _ in paperless.requests) == count
 
 
 async def test_diagnostics_name_nothing(hass: HomeAssistant, paperless) -> None:

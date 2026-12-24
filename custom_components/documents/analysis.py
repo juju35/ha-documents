@@ -40,13 +40,14 @@ class Names:
         """The tags that make a document « to sort »."""
         return {tag_id for tag_id, tag in self.tags.items() if tag["inbox"]}
 
-    def knows(self, raw: dict[str, Any]) -> bool:
-        """Whether every name of a document is known."""
-        return (
-            set(raw.get("tags") or ()) <= set(self.tags)
-            and raw.get("correspondent") in (None, *self.correspondents)
-            and raw.get("document_type") in (None, *self.types)
-        )
+    def unknown(self, raw: dict[str, Any]) -> set[tuple[str, int]]:
+        """The names of a document that are not known: created since, or hidden from the token's user."""
+        used = {
+            *(("tag", i) for i in raw.get("tags") or () if i not in self.tags),
+            *(("correspondent", i) for i in (raw.get("correspondent"),) if i not in self.correspondents),
+            *(("type", i) for i in (raw.get("document_type"),) if i not in self.types),
+        }
+        return {(kind, i) for kind, i in used if i is not None}
 
 
 def names_of(tags: list[dict], correspondents: list[dict], types: list[dict], fields: list[dict]) -> Names:
