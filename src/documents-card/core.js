@@ -7,7 +7,7 @@
  * integration, which only gives them to the users allowed to see them.
  */
 
-export const DOCUMENTS_CARD_VERSION = '1.1.1';
+export const DOCUMENTS_CARD_VERSION = '1.2.0';
 
 // mdi icon paths: the cards draw their icons themselves.
 export const ICONS = {

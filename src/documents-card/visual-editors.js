@@ -5,7 +5,7 @@ import { lang, t } from "./helpers.js";
 import { store } from "./store.js";
 
 // Options on by default (left out of the YAML while on).
-export const ON_BY_DEFAULT = ["show_title", "show_subtitle", "show_inbox", "show_deadlines", "show_search", "illustration", "zoom"];
+export const ON_BY_DEFAULT = ["show_title", "show_subtitle", "show_inbox", "show_deadlines", "show_search", "illustration", "animations", "zoom"];
 export const DEFAULTS = { illustration_theme: "auto", due_soon: 7 };
 // The options whose name is said with a text of the card.
 const LABELS = { title: "ed_title", show_search: "search", show_inbox: "to_sort_title", show_deadlines: "deadlines" };
@@ -33,7 +33,7 @@ export class DocumentsCardEditor extends HTMLElement {
 
   _schema() {
     const tr = (k) => t(this._hass, this._config, k);
-    const toggles = ["show_title", "show_subtitle", "show_inbox", "show_deadlines", "show_search", "illustration"];
+    const toggles = ["show_title", "show_subtitle", "show_inbox", "show_deadlines", "show_search", "illustration", "animations"];
     if (this.constructor.mini) toggles.push("zoom");
     const accounts = (store.accounts || []).map((a) => ({ value: a.id, label: a.title }));
     return [
